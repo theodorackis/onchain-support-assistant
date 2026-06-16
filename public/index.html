@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>OnChain Support Assistant</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="workspace" aria-labelledby="app-title">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Crypto support triage</p>
+            <h1 id="app-title">OnChain Support Assistant</h1>
+          </div>
+          <div class="status-pill" id="llmStatus">Ready</div>
+        </header>
+
+        <div class="grid">
+          <form id="ticketForm" class="panel input-panel">
+            <label for="message">Customer message</label>
+            <textarea id="message" name="message" rows="12" placeholder="Paste the customer ticket here..." required></textarea>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="txHash">Transaction hash</label>
+                <input id="txHash" name="txHash" type="text" placeholder="0x...">
+              </div>
+              <div class="field compact">
+                <label for="network">Network</label>
+                <select id="network" name="network">
+                  <option value="ethereum">Ethereum</option>
+                  <option value="bsc">BSC</option>
+                  <option value="base">Base</option>
+                  <option value="polygon">Polygon</option>
+                </select>
+              </div>
+            </div>
+
+            <button class="primary" type="submit">
+              <span>Analyze ticket</span>
+            </button>
+          </form>
+
+          <section class="panel output-panel" aria-live="polite">
+            <div class="result-strip">
+              <div>
+                <span class="result-label">Tag</span>
+                <strong id="tagValue">-</strong>
+              </div>
+              <div>
+                <span class="result-label">Escalate</span>
+                <strong id="escalateValue">-</strong>
+              </div>
+              <div>
+                <span class="result-label">Type</span>
+                <strong id="typeValue">-</strong>
+              </div>
+            </div>
+
+            <div id="txFacts" class="tx-facts empty">Transaction facts will appear here when a hash is provided.</div>
+
+            <label for="macroSelect">Canned reply macro</label>
+            <select id="macroSelect" class="macro-select">
+              <option value="">Select a macro...</option>
+            </select>
+
+            <label for="draftReply">Editable draft reply</label>
+            <textarea id="draftReply" rows="14" placeholder="Your generated reply will appear here."></textarea>
+
+            <div class="intercom-box">
+              <input id="conversationId" type="text" placeholder="Intercom conversation ID">
+              <button id="exportBtn" class="secondary" type="button">Export note</button>
+            </div>
+            <p id="exportStatus" class="helper"></p>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+    <script>
+      window.intercomSettings = {
+        api_base: "https://api-iam.intercom.io",
+        app_id: "n4vfi1z6",
+      };
+    </script>
+
+    <script>
+      // We pre-filled your app ID in the widget URL: 'https://widget.intercom.io/widget/n4vfi1z6'
+      (function(){var w=window;var ic=w.Intercom;if(typeof ic==="function"){ic('reattach_activator');ic('update',w.intercomSettings);}else{var d=document;var i=function(){i.c(arguments);};i.q=[];i.c=function(args){i.q.push(args);};w.Intercom=i;var l=function(){var s=d.createElement('script');s.type='text/javascript';s.async=true;s.src='https://widget.intercom.io/widget/n4vfi1z6';var x=d.getElementsByTagName('script')[0];x.parentNode.insertBefore(s,x);};if(document.readyState==='complete'){l();}else if(w.attachEvent){w.attachEvent('onload',l);}else{w.addEventListener('load',l,false);}}})();
+    </script>
+  </body>
+</html>
